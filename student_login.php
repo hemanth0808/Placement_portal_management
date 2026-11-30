@@ -12,8 +12,10 @@
         $uname=$_POST['uname'];
         $password=$_POST['password'];
         $regdno=$_POST['regdno'];
-        $query="select * from student where regdno='$regdno' and name='$uname' and password='$password' ";
-        $result=mysqli_query($conn,$query);
+        $stmt=mysqli_prepare($conn,"select * from student where regdno=? and name=? and password=?");
+        mysqli_stmt_bind_param($stmt,"sss",$regdno,$uname,$password);
+        mysqli_stmt_execute($stmt);
+        $result=mysqli_stmt_get_result($stmt);
         if(mysqli_num_rows($result)==1){   
             echo "You have sucessfully logged in";
             session_start();
